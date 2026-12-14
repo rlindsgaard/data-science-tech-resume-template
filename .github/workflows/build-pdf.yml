@@ -40,7 +40,7 @@ jobs:
       - name: Download built PDF
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh run download "$GITHUB_RUN_ID" --name resume-pdf --dir .
+        run: gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name resume-pdf --dir .
 
       - name: Publish PDF release
         env:
