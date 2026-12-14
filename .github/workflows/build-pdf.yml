@@ -28,3 +28,21 @@ jobs:
           name: resume-pdf
           path: resume.pdf
           if-no-files-found: error
+
+  publish-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Download built PDF
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run download "$GITHUB_RUN_ID" --name resume-pdf --dir .
+
+      - name: Publish PDF release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" resume.pdf --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
