@@ -19,6 +19,9 @@ https://www.overleaf.com/latex/templates/data-science-tech-cover-letter-template
 - section/education: schools and stuff
 - section/activities: optional, could comment out in resume.tex.
 
+### Downloading a PDF
+Push a version tag starting with `v` (for example, `git tag v1.0.0 && git push origin v1.0.0`) to build `resume.pdf` and publish it as an asset in a GitHub Release. Push, pull request, and manual workflow runs also provide the PDF as an Actions artifact.
+
 
 ### Editor:
 https://github.com/TimmyChan 
