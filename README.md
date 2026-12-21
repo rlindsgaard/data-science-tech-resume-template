@@ -11,6 +11,8 @@ https://www.overleaf.com/latex/templates/data-science-tech-cover-letter-template
 
 ### Files:
 - resume.tex: Main file
+- platform_engineering_resume.tex: Platform engineering resume variant
+- platform_sections/: Platform engineering-specific summary, skills, and experience
 - _header.tex: header code
 - TLCresume.sty: style file containing formatting details
 - section/objective: https://www.indeed.com/career-advice/resumes-cover-letters/resume-objective-examples
