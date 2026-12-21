@@ -2,13 +2,14 @@
 
 ## Project map
 
-This repository builds one LaTeX resume. `resume.tex` is the root document: it defines the contact details and controls section order. It loads `_header.tex` for the contact header and `TLCresume.sty` for document styling and shared commands. Resume content is split into:
+This repository builds two LaTeX resumes with a shared header and style. `resume.tex` is the data science/technology resume root document, and `platform_engineering_resume.tex` is the platform engineering variant. Each root defines contact details and controls section order; both load `_header.tex` and `TLCresume.sty`. Content is split into:
 
 - `sections/objective.tex` — opening professional summary, included before Skills.
 - `sections/skills.tex` — skills grouped into Programming and Tools, DevOps, Productivity, and Communication.
 - `sections/experience.tex` — technical roles and accomplishments.
 - `sections/education.tex` — degrees and graduation years.
 - `sections/activities.tex` — volunteer, community, and other activities.
+- `platform_sections/objective.tex`, `skills.tex`, `experience.tex`, `education.tex`, and `activities.tex` — corresponding platform-engineering-specific content.
 
 ## Where to make common changes
 
@@ -18,8 +19,9 @@ This repository builds one LaTeX resume. `resume.tex` is the root document: it d
 - **Update education:** edit `sections/education.tex`; entries use `\skills{Degree}`, italicized institution, and a right-aligned year.
 - **Update activities:** edit `sections/activities.tex`, following its heading, organization/location subtext, and description pattern.
 - **Change name, contact details, or profile links:** edit the definitions in `resume.tex` (`\name`, `\phone`, `\city`, `\email`, `\LinkedIn`, `\github`, and `\role`). Their presentation and link destinations are in `_header.tex`.
-- **Change section order or include/exclude a section:** edit the corresponding `\section` and `\input` lines in `resume.tex`. Activities are currently included after a page break.
+- **Change section order or include/exclude a section:** edit the corresponding `\section` and `\input` lines in the relevant resume root. Activities are currently included after a page break in both resumes.
 - **Change visual styling or layout:** edit `TLCresume.sty` for shared typography, margins, colors, section formatting, links, and list spacing; edit `_header.tex` for header layout. Avoid styling changes when the request is only to change resume content.
+- **Add or maintain a resume variant:** give it its own root `.tex` file and section directory, reuse the shared header and style, and keep its content aligned with the supplied facts. Update `README.md`, this file, and `.github/workflows/build-pdf.yml` together. The workflow must compile every resume root, upload every generated PDF as an Actions artifact, and attach every PDF to the tagged GitHub Release. When adding, renaming, or removing a resume or section, update all affected root inputs, documentation, and build/release paths in the same change.
 
 ## Editing conventions
 
@@ -32,4 +34,4 @@ This repository builds one LaTeX resume. `resume.tex` is the root document: it d
 
 ## Build and verification
 
-The GitHub Actions workflow compiles `resume.tex` with `pdflatex`. For a local build, run `pdflatex resume.tex` when TeX Live is installed. `build-document.sh` runs that command inside the `data-science-tech-resume-template` Docker image, which must already exist locally; this repository does not include a Dockerfile for building that image. For content-only changes, the relevant check is a successful LaTeX compilation; make sure the edited section is included by `resume.tex`.
+The GitHub Actions workflow compiles both `resume.tex` and `platform_engineering_resume.tex` with `pdflatex`, uploads both PDFs as one Actions artifact, and publishes both PDFs to tagged GitHub Releases. For local builds, run `pdflatex resume.tex` and `pdflatex platform_engineering_resume.tex` when TeX Live is installed. `build-document.sh` runs only the primary resume build inside the `data-science-tech-resume-template` Docker image, which must already exist locally; this repository does not include a Dockerfile for building that image. For content-only changes, compile the relevant resume root and confirm the edited section is included by it.

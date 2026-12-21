@@ -22,7 +22,7 @@ https://www.overleaf.com/latex/templates/data-science-tech-cover-letter-template
 - section/activities: optional, could comment out in resume.tex.
 
 ### Downloading a PDF
-Push a version tag starting with `v` (for example, `git tag v1.0.0 && git push origin v1.0.0`) to build `resume.pdf` and publish it as an asset in a GitHub Release. Push, pull request, and manual workflow runs also provide the PDF as an Actions artifact.
+Push a version tag starting with `v` (for example, `git tag v1.0.0 && git push origin v1.0.0`) to build `resume.pdf` and `platform_engineering_resume.pdf` and publish both as assets in a GitHub Release. Push, pull request, and manual workflow runs also provide both PDFs in the `resume-pdf` Actions artifact.
 
 
 ### Editor:
