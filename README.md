@@ -13,6 +13,8 @@ https://www.overleaf.com/latex/templates/data-science-tech-cover-letter-template
 - resume.tex: Main file
 - platform_engineering_resume.tex: Platform engineering resume variant
 - platform_sections/: Platform engineering-specific summary, skills, and experience
+- devx_resume.tex: DevOps and developer productivity resume variant
+- devx_sections/: DevOps and developer productivity-specific summary, skills, and experience
 - _header.tex: header code
 - TLCresume.sty: style file containing formatting details
 - section/objective: https://www.indeed.com/career-advice/resumes-cover-letters/resume-objective-examples
@@ -22,7 +24,7 @@ https://www.overleaf.com/latex/templates/data-science-tech-cover-letter-template
 - section/activities: optional, could comment out in resume.tex.
 
 ### Downloading a PDF
-Push a version tag starting with `v` (for example, `git tag v1.0.0 && git push origin v1.0.0`) to build `resume.pdf` and `platform_engineering_resume.pdf` and publish both as assets in a GitHub Release. Push, pull request, and manual workflow runs also provide both PDFs in the `resume-pdf` Actions artifact.
+Push a version tag starting with `v` (for example, `git tag v1.0.0 && git push origin v1.0.0`) to build `resume.pdf` and `platform_engineering_resume.pdf` and publish them as assets in a GitHub Release. Push, pull request, and manual workflow runs also provide those two PDFs in the `resume-pdf` Actions artifact. To build the DevOps and developer productivity variant locally, run `pdflatex devx_resume.tex` with TeX Live installed.
 
 
 ### Editor:
